@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 IK Music Fantasy Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .tech-stack {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tech-stack h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tech-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #5a6fd8;
+        }
+        
+        .demo-info {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .demo-info h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 IK Music Fantasy Platform</h1>
+            <p>Transform Music Data into Actionable Insights</p>
+        </div>
+        
+        <div class="main-content">
+            <h2>🚀 Project Overview</h2>
+            <p>A comprehensive Music Fantasy Platform that transforms real-time music data into actionable insights, similar to ESPN's sports platform but for the music industry. Built with enterprise-grade architecture and professional UI/UX design.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🎮 Fantasy Gaming Ready</h3>
+                    <p>Complete platform for music betting and fantasy gaming with league structure, team building, and performance tracking.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 Real-time Analytics</h3>
+                    <p>Live statistics from 6+ major music platforms including Spotify, YouTube, MusicBrainz, Last.fm, Shazam, and Pandora.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🎨 Professional UI/UX</h3>
+                    <p>ESPN-inspired design with interactive analytics, mobile responsiveness, and enterprise-grade user experience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🏗️ Scalable Architecture</h3>
+                    <p>Built with Supabase PostgreSQL, real-time data collection, and API integrations ready for thousands of users.</p>
+                </div>
+            </div>
+            
+            <div class="tech-stack">
+                <h3>🛠️ Technology Stack</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Streamlit</span>
+                    <span class="tech-tag">Supabase</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Spotify API</span>
+                    <span class="tech-tag">YouTube API</span>
+                    <span class="tech-tag">MusicBrainz</span>
+                    <span class="tech-tag">Last.fm API</span>
+                    <span class="tech-tag">Plotly</span>
+                    <span class="tech-tag">Pandas</span>
+                </div>
+            </div>
+            
+            <div class="demo-info">
+                <h4>🎬 Live Demo Access</h4>
+                <p><strong>Local Demo:</strong> <code>http://10.0.0.252:8501</code> (requires computer to stay running)</p>
+                <p><strong>GitHub Repository:</strong> <a href="https://github.com/tdestryk/music_data" target="_blank">https://github.com/tdestryk/music_data</a></p>
+            </div>
+            
+            <div class="cta-section">
+                <a href="https://github.com/tdestryk/music_data" class="cta-button" target="_blank">View Full Project on GitHub</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Built by Trevor Kortum | IK Music Fantasy Platform | Ready for Investment & Deployment</p>
+        </div>
+    </div>
+</body>
+</html>
