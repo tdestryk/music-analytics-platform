@@ -49,10 +49,21 @@ class MusicDataCollector:
             import spotipy
             from spotipy.oauth2 import SpotifyClientCredentials
             
-            # Use Client Credentials to avoid port conflicts
-            auth_manager = SpotifyClientCredentials()
-            self.spotify_client = spotipy.Spotify(auth_manager=auth_manager)
-            logger.info("✅ Spotify client initialized successfully")
+            # Get Spotify credentials from environment variables
+            client_id = os.getenv('SPOTIPY_CLIENT_ID') or os.getenv('SPOTIFY_CLIENT_ID')
+            client_secret = os.getenv('SPOTIPY_CLIENT_SECRET') or os.getenv('SPOTIFY_CLIENT_SECRET')
+            
+            if client_id and client_secret and client_id != 'your_spotify_client_id_here':
+                # Use Client Credentials with actual credentials
+                auth_manager = SpotifyClientCredentials(
+                    client_id=client_id,
+                    client_secret=client_secret
+                )
+                self.spotify_client = spotipy.Spotify(auth_manager=auth_manager)
+                logger.info("✅ Spotify client initialized successfully with credentials")
+            else:
+                logger.warning("⚠️ Spotify credentials not found or using placeholders")
+                self.spotify_client = None
         except Exception as e:
             logger.error(f"❌ Failed to initialize Spotify client: {str(e)}")
             self.spotify_client = None
