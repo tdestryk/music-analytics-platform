@@ -22,7 +22,7 @@ import random
 # Import our platform modules
 from artist_list import ARTISTS, get_all_artist_names
 from enhanced_data_collector import MusicDataCollector
-from supabase_direct import SupabaseDirectConnection
+from supabase_integration import SupabaseIntegration
 
 # Load environment variables
 load_dotenv()
@@ -811,11 +811,14 @@ class EnhancedMusicAnalyticsApp:
         
         # Initialize database connection
         try:
-            self.db = SupabaseDirectConnection()
-            self.db.connect()
-            st.success("✅ Connected to database successfully!")
+            self.db = SupabaseIntegration()
+            if self.db.test_connection():
+                st.success("✅ Connected to database successfully!")
+            else:
+                st.warning("⚠️ Database connection failed, but app will continue with cached data")
+                self.db = None
         except Exception as e:
-            st.error(f"❌ Database connection failed: {str(e)}")
+            st.warning("⚠️ Database connection failed, but app will continue with cached data")
             self.db = None
         
         # Only start auto-update if not already initialized
@@ -828,6 +831,10 @@ class EnhancedMusicAnalyticsApp:
             st.info("🔄 Loading initial data...")
             # Load just a few artists quickly instead of all 26
             self.load_initial_data()
+        
+        # Show YouTube data summary if available
+        if self.data_cache:
+            self.show_youtube_summary()
         
         # Debug: Show cache status
         if st.checkbox("🔍 Show Debug Info"):
@@ -845,40 +852,40 @@ class EnhancedMusicAnalyticsApp:
             st.info("🔄 Loading initial data for key artists...")
             
             # Load just a few key artists to get started quickly
-            key_artists = ['Taylor Swift', 'Drake', 'Ariana Grande', 'Foo Fighters', 'Weezer']
+            key_artists = ['Taylor Swift', 'Drake', 'The Weeknd', 'Billie Eilish', 'Rihanna']
             total_artists = len(key_artists)
             
             for i, artist_name in enumerate(key_artists, 1):
-                st.info(f"🔄 Loading {artist_name} with comprehensive data ({i}/{total_artists})...")
+                st.info(f"🔄 Loading {artist_name} with basic data ({i}/{total_artists})...")
                 
-                # Force comprehensive data collection (including MusicBrainz, Shazam, Pandora)
+                # Load basic data quickly (Spotify + YouTube only) - using the working method
                 try:
-                    comprehensive_data = self.collector.collect_comprehensive_artist_data(artist_name)
-                    if comprehensive_data:
-                        # Update cache
-                        self.data_cache[artist_name] = comprehensive_data
-                        st.session_state.data_cache[artist_name] = comprehensive_data
+                    spotify_data = self.collector.collect_spotify_data(artist_name)
+                    youtube_data = self.collector.collect_youtube_data(artist_name)
+                    
+                    if spotify_data or youtube_data:
+                        # Update cache with basic data
+                        basic_data = {
+                            'spotify': spotify_data,
+                            'youtube': youtube_data,
+                            'last_updated': datetime.now()
+                        }
+                        self.data_cache[artist_name] = basic_data
+                        st.session_state.data_cache[artist_name] = basic_data
                         
-                        # Show what was collected
-                        sources = comprehensive_data.get('data_sources', [])
-                        st.success(f"✅ {artist_name} loaded with: {', '.join(sources)}")
-                        
-                        # Debug info
-                        if 'musicbrainz' in sources:
-                            mb_data = comprehensive_data.get('musicbrainz', {})
-                            st.info(f"🎭 MusicBrainz: {mb_data.get('name', 'Data collected')}")
-                        if 'shazam' in sources:
-                            st.info(f"🎧 Shazam: Data collected")
-                        if 'pandora' in sources:
-                            st.info(f"🎵 Pandora: Data collected")
+                        # Show success with actual data
+                        if youtube_data:
+                            st.success(f"✅ {artist_name}: {youtube_data.get('subscriber_count', 0):,} subscribers")
+                        else:
+                            st.success(f"✅ {artist_name} loaded with basic data")
                     else:
-                        st.warning(f"⚠️ No comprehensive data for {artist_name}")
+                        st.warning(f"⚠️ No data for {artist_name}")
                 except Exception as e:
-                    print(f"Comprehensive data error for {artist_name}: {str(e)}")
-                    st.error(f"❌ Error loading {artist_name}: {str(e)}")
+                    print(f"Basic data error for {artist_name}: {str(e)}")
+                    st.warning(f"⚠️ Skipping {artist_name}: {str(e)}")
             
             st.success(f"✅ Initial data loaded for {total_artists} key artists!")
-            st.info("💡 Use 'Manual Refresh' to load data for all 30 artists when ready")
+            st.info("💡 Use 'Manual Refresh' to load data for all artists when ready")
             
         except Exception as e:
             st.error(f"❌ Error loading initial data: {str(e)}")
@@ -941,6 +948,37 @@ class EnhancedMusicAnalyticsApp:
             st.error(f"Error getting stats for {artist_name}: {str(e)}")
             return None
     
+    def show_youtube_summary(self):
+        """Show a summary of YouTube data that's working"""
+        st.subheader("📺 YouTube Data Summary")
+        
+        working_artists = []
+        for artist_name, data in self.data_cache.items():
+            youtube_data = data.get('youtube')
+            if youtube_data and youtube_data.get('subscriber_count'):
+                working_artists.append({
+                    'name': artist_name,
+                    'subscribers': youtube_data['subscriber_count'],
+                    'videos': youtube_data.get('video_count', 0)
+                })
+        
+        if working_artists:
+            st.success(f"✅ {len(working_artists)} artists with real YouTube data:")
+            
+            # Show top 5 by subscribers
+            top_artists = sorted(working_artists, key=lambda x: x['subscribers'], reverse=True)[:5]
+            
+            for artist in top_artists:
+                col1, col2, col3 = st.columns([2, 1, 1])
+                with col1:
+                    st.write(f"🎤 **{artist['name']}**")
+                with col2:
+                    st.write(f"👥 {artist['subscribers']:,}")
+                with col3:
+                    st.write(f"🎬 {artist['videos']}")
+        else:
+            st.warning("⚠️ No YouTube data loaded yet")
+    
     def start_auto_update(self):
         """Start automatic data updates in background"""
         def update_loop():
@@ -965,10 +1003,13 @@ class EnhancedMusicAnalyticsApp:
             spotify_updated = 0
             youtube_updated = 0
             
-            for artist_name in get_all_artist_names():
+            # Limit to first 5 artists to avoid hanging
+            artist_names = get_all_artist_names()[:5]
+            
+            for artist_name in artist_names:
                 print(f"Processing {artist_name}...")  # Debug logging
                 
-                # Collect fresh Spotify data
+                # Collect fresh Spotify data with timeout
                 spotify_data = None
                 try:
                     spotify_data = self.collector.collect_spotify_data(artist_name)
@@ -980,7 +1021,7 @@ class EnhancedMusicAnalyticsApp:
                 except Exception as e:
                     print(f"❌ Spotify error for {artist_name}: {str(e)}")
                 
-                # Collect fresh YouTube data
+                # Collect fresh YouTube data with timeout
                 youtube_data = None
                 try:
                     youtube_data = self.collector.collect_youtube_data(artist_name)

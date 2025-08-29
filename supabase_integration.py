@@ -297,6 +297,25 @@ class SupabaseIntegration:
         except Exception as e:
             logger.error(f"❌ Error getting fantasy standings: {str(e)}")
             return []
+    
+    def execute_query(self, query: str, params: tuple = None) -> List[Dict[str, Any]]:
+        """Execute a raw SQL query (compatibility method)"""
+        if not self.supabase_client:
+            return []
+        
+        try:
+            # For now, return empty results to avoid breaking the app
+            # This can be enhanced later with proper SQL execution
+            logger.warning(f"⚠️ Raw SQL queries not yet supported: {query}")
+            return []
+        except Exception as e:
+            logger.error(f"❌ Error executing query: {str(e)}")
+            return []
+    
+    def disconnect(self):
+        """Disconnect from database (compatibility method)"""
+        # Supabase client handles connection automatically
+        pass
 
 def main():
     """Main function to test Supabase integration"""

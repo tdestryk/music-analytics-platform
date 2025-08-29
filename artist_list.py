@@ -30,7 +30,7 @@ ARTISTS = {
             "instagram": "theweeknd",
             "twitter": "theweeknd",
             "facebook": "theweeknd",
-            "youtube": "UC0WP5P-4pJ1wNjmJdeuR8cQ"
+            "youtube": "UC0WP5P-ufpRfjbNrmOWwLBQ"
         }
     },
     "Ed Sheeran": {
@@ -70,7 +70,7 @@ ARTISTS = {
             "instagram": "justinbieber",
             "twitter": "justinbieber",
             "facebook": "JustinBieber",
-            "youtube": "UCIwFjwMjI0y7PTlbh_bZ1g"
+            "youtube": "@justinbieber"
         }
     },
     "Billie Eilish": {
@@ -80,7 +80,7 @@ ARTISTS = {
             "instagram": "billieeilish",
             "twitter": "billieeilish",
             "facebook": "billieeilish",
-            "youtube": "UCiGm_E4ZwYSHOYGYxJPYLLgw"
+            "youtube": "UCiGm_E4ZwYSHV3bcW1pnSeQ"
         }
     },
     "Dua Lipa": {
@@ -110,7 +110,7 @@ ARTISTS = {
             "instagram": "kendricklamar",
             "twitter": "kendricklamar",
             "facebook": "kendricklamar",
-            "youtube": "UCErLbbKm_z6cqZPV91Rx8Yw"
+            "youtube": "@kendricklamar"
         }
     },
     "Travis Scott": {
@@ -150,7 +150,7 @@ ARTISTS = {
             "instagram": "kanyewest",
             "twitter": "kanyewest",
             "facebook": "kanyewest",
-            "youtube": "UCZ6Jfz2gOMgL8vwIdT8DbLw"
+            "youtube": "@kanyewest"
         }
     },
     "Rihanna": {
@@ -160,7 +160,7 @@ ARTISTS = {
             "instagram": "badgalriri",
             "twitter": "rihanna",
             "facebook": "rihanna",
-            "youtube": "UC2NdAqXR6VBQHW_Sq8YQCow"
+            "youtube": "UCcgqSM4YEo5vVQpqwN-MaNw"
         }
     },
     "Beyoncé": {
@@ -170,7 +170,7 @@ ARTISTS = {
             "instagram": "beyonce",
             "twitter": "Beyonce",
             "facebook": "beyonce",
-            "youtube": "UCwWhs_6x42Ty1qz5SNjXHMQ"
+            "youtube": "@beyonce"
         }
     },
     "Lady Gaga": {
@@ -180,7 +180,7 @@ ARTISTS = {
             "instagram": "ladygaga",
             "twitter": "ladygaga",
             "facebook": "ladygaga",
-            "youtube": "UCHkqyWx-GJNGl9b_kmSiC6A"
+            "youtube": "UCNL1ZadSjHpjm4q9j2sVtOA"
         }
     },
     "Bruno Mars": {
@@ -190,7 +190,7 @@ ARTISTS = {
             "instagram": "brunomars",
             "twitter": "BrunoMars",
             "facebook": "BrunoMars",
-            "youtube": "UCoUM-UJ7rirKYP8nYhrAiKQ"
+            "youtube": "UCoUM-UJ7rirJYP8CQ0EIaHA"
         }
     },
     "Coldplay": {
@@ -200,7 +200,7 @@ ARTISTS = {
             "instagram": "coldplay",
             "twitter": "coldplay",
             "facebook": "coldplay",
-            "youtube": "UCDPM_n1atn2ijUwHd0WQf8Q"
+            "youtube": "UCDPM_n1atn2ijUwHd0NNRQw"
         }
     },
     "Imagine Dragons": {
@@ -240,7 +240,7 @@ ARTISTS = {
             "instagram": "panicatthedisco",
             "twitter": "PanicAtTheDisco",
             "facebook": "panicatthedisco",
-            "youtube": "UC00JRD_sIMW4kVk8g-TVGHQ"
+            "youtube": "UColJTBTSGqaaZr5NOk5r3Pg"
         }
     },
     "Fall Out Boy": {
@@ -250,7 +250,7 @@ ARTISTS = {
             "instagram": "falloutboy",
             "twitter": "falloutboy",
             "facebook": "falloutboy",
-            "youtube": "UCJtvk8VhJO8h1h9eOi3LdJQ"
+            "youtube": "UC2qWxZHgnlwDvcmLqP23jrA"
         }
     },
     "Paramore": {
@@ -260,7 +260,7 @@ ARTISTS = {
             "instagram": "paramore",
             "twitter": "paramore",
             "facebook": "paramore",
-            "youtube": "UC2K9Bj8j6WaOEbVW9X4n7mw"
+            "youtube": "UCc7_woMAIVIW2mAr1rPCsFQ"
         }
     },
     "Foo Fighters": {
@@ -300,7 +300,7 @@ ARTISTS = {
             "instagram": "chilipeppers",
             "twitter": "ChiliPeppers",
             "facebook": "ChiliPeppers",
-            "youtube": "UCEuOwB9vSL1oPKGNdONB4qA"
+            "youtube": "UCEuOwB9vSL1oPKGNdONB4ig"
         }
     },
     "Doja Cat": {
@@ -310,7 +310,7 @@ ARTISTS = {
             "instagram": "dojacat",
             "twitter": "DojaCat",
             "facebook": "DojaCat",
-            "youtube": "UCzplR6NLb2l3UbCSfzBBflA"
+            "youtube": "UCzpl23pGTHVYqvKsgY0A-_w"
         }
     },
     "Garbage": {
@@ -390,7 +390,7 @@ ARTISTS = {
             "instagram": "spiritboxband",
             "twitter": "spiritboxband",
             "facebook": "spiritboxband",
-            "youtube": "NEED_REAL_CHANNEL_ID"
+            "youtube": "@SpiritboxOfficial"
         }
     },
     "The Killers": {
@@ -420,7 +420,7 @@ ARTISTS = {
             "instagram": "wolbeat",
             "twitter": "wolbeat",
             "facebook": "wolbeat",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Cannons": {
@@ -430,7 +430,7 @@ ARTISTS = {
             "instagram": "cannons",
             "twitter": "cannons",
             "facebook": "cannons",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Conquer Divide": {
@@ -440,7 +440,7 @@ ARTISTS = {
             "instagram": "conquerdivide",
             "twitter": "conquerdivide",
             "facebook": "conquerdivide",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Daste.": {
@@ -450,7 +450,7 @@ ARTISTS = {
             "instagram": "daste",
             "twitter": "daste",
             "facebook": "daste",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Emotional Oranges": {
@@ -470,7 +470,7 @@ ARTISTS = {
             "instagram": "leisure",
             "twitter": "leisure",
             "facebook": "leisure",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Nothing But Thieves": {
@@ -480,7 +480,7 @@ ARTISTS = {
             "instagram": "nothingbutthieves",
             "twitter": "nothingbutthieves",
             "facebook": "nothingbutthieves",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Thornhill": {
@@ -490,7 +490,7 @@ ARTISTS = {
             "instagram": "thornhillband",
             "twitter": "thornhillband",
             "facebook": "thornhillband",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     },
     "Wet Leg": {
@@ -500,7 +500,7 @@ ARTISTS = {
             "instagram": "wetlegband",
             "twitter": "wetlegband",
             "facebook": "wetlegband",
-            "youtube": "UCqECaJ8Gagnn7YCbPEzWH6g"
+            "youtube": "NEED_REAL_CHANNEL_ID"
         }
     }
 }
