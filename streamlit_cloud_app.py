@@ -214,13 +214,17 @@ class MusicAnalyticsApp:
                     # Try YouTube data first (more reliable)
                     youtube_data = self.collector.collect_youtube_data(artist_name)
                     
-                    # Try Spotify data (may hit rate limits)
+                    # Try Spotify data with better rate limit handling
                     spotify_data = None
                     try:
                         spotify_data = self.collector.collect_spotify_data(artist_name)
+                        st.success(f"✅ {artist_name}: Spotify data collected successfully")
                     except Exception as e:
-                        if "rate" in str(e).lower():
-                            st.warning(f"⚠️ Spotify rate limited for {artist_name}")
+                        error_msg = str(e).lower()
+                        if "rate" in error_msg or "429" in error_msg:
+                            st.warning(f"⚠️ Spotify rate limited for {artist_name} - will retry later")
+                        elif "401" in error_msg or "unauthorized" in error_msg:
+                            st.error(f"❌ Spotify authentication error for {artist_name}")
                         else:
                             st.warning(f"⚠️ Spotify error for {artist_name}: {str(e)}")
                     
@@ -235,8 +239,12 @@ class MusicAnalyticsApp:
                         st.session_state.data_cache[artist_name] = basic_data
                         
                         # Show success with actual data
-                        if youtube_data:
-                            st.success(f"✅ {artist_name}: {youtube_data.get('subscriber_count', 0):,} subscribers")
+                        if youtube_data and spotify_data:
+                            st.success(f"✅ {artist_name}: {youtube_data.get('subscriber_count', 0):,} subscribers, {spotify_data.get('followers', 0):,} Spotify followers")
+                        elif youtube_data:
+                            st.success(f"✅ {artist_name}: {youtube_data.get('subscriber_count', 0):,} subscribers (Spotify: rate limited)")
+                        elif spotify_data:
+                            st.success(f"✅ {artist_name}: {spotify_data.get('followers', 0):,} Spotify followers (YouTube: no data)")
                         else:
                             st.success(f"✅ {artist_name} loaded with basic data")
                     else:
@@ -245,8 +253,9 @@ class MusicAnalyticsApp:
                 except Exception as e:
                     st.error(f"❌ Error loading {artist_name}: {str(e)}")
                 
-                # Small delay to avoid overwhelming APIs
-                time.sleep(0.5)
+                # Longer delay between Spotify calls to avoid rate limits
+                if i < total_artists:  # Don't delay after the last artist
+                    time.sleep(2)  # 2 second delay between artists
             
             progress_bar.empty()
             status_text.empty()
